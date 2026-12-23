@@ -329,13 +329,16 @@
     .modal-overlay.show { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background: #ffffff;
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
       border-top: 5px solid #dc2626;
       animation: popIn 0.2s ease-out;
+    }
+    .modal-box.success-box {
+      border-top-color: #16a34a;
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.94); }
@@ -350,11 +353,20 @@
       font-size: 17px;
       font-weight: 800;
     }
+    .modal-box.success-box .modal-header {
+      color: #166534;
+    }
     .modal-body {
       padding: 6px 20px 18px;
       font-size: 14.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #1e293b;
+    }
+    .modal-body p {
+      margin: 0 0 10px;
+    }
+    .modal-body p:last-child {
+      margin-bottom: 0;
     }
     .modal-address {
       margin-top: 12px;
@@ -364,6 +376,14 @@
       border-radius: 8px;
       color: #991b1b;
       font-weight: 600;
+    }
+    .modal-info-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      color: #166534;
     }
     .modal-footer {
       padding: 12px 20px 18px;
@@ -619,7 +639,27 @@
     </div>
   </div>
 
-  <!-- Popup 1: Thông báo khi chọn Tài khoản bị vô hiệu hóa -->
+  <!-- Popup 1: Thông báo tiếp nhận thành công (tất cả các trường hợp thông thường) -->
+  <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-box success-box">
+      <div class="modal-header" id="successTitle">
+        <span>✔ Tiếp nhận yêu cầu thành công</span>
+      </div>
+      <div class="modal-body">
+        <p style="font-weight: 700; color: #166534;">Trung tâm Công nghệ thông tin đã tiếp nhận thông tin.</p>
+        <p>Kết quả xử lý sẽ gửi vào Email cá nhân: <strong id="successEmailDisplay"></strong></p>
+        <div class="modal-info-note">
+          <strong>Lưu ý:</strong> Bạn chỉ được gửi <strong>01 hỗ trợ trong vòng 08 tiếng</strong>.
+        </div>
+        <p style="margin-top: 10px;">Trường hợp khẩn cấp bạn có thể đến trực tiếp <strong>Trung tâm Công nghệ thông tin – Tầng 3 nhà A10</strong> hoặc liên hệ số điện thoại: <strong>024.6291.8118 – máy lẻ 119</strong>.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="closeSuccessBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 2: Thông báo khi chọn Tài khoản bị vô hiệu hóa -->
   <div id="disabledModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-header" id="modalTitle">
@@ -640,7 +680,7 @@
     </div>
   </div>
 
-  <!-- Popup 2: Cảnh báo nhập sai Email cá nhân -->
+  <!-- Popup 3: Cảnh báo nhập sai Email cá nhân -->
   <div id="wrongEmailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wrongEmailTitle">
     <div class="modal-box">
       <div class="modal-header" id="wrongEmailTitle">
@@ -656,7 +696,6 @@
   </div>
 
   <script>
-    // DÁN ĐƯỜNG DẪN WEB APP APPS SCRIPT CỦA BẠN VÀO GIỮA HAI DẤU NHÁY ĐƠN BÊN DƯỚI:
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMJdOZ9XM6WYP778L-phAv-VBJeSuKXBBuIg31LoVXhZZMmJZFOGWr6Tvq4SHjLQ2g/exec';
 
     const DRIVE_BG_ID = '1sewc8MxA37tjPCHGbcGCKCDtZLyAe7Tb';
@@ -673,13 +712,26 @@
     const svMaSVEl = document.getElementById('sv_maSV');
     const svEmailEl = document.getElementById('sv_emailTruong');
     const cbEmailEl = document.getElementById('cb_emailTruong');
+
+    const successModal = document.getElementById('successModal');
+    const successEmailDisplay = document.getElementById('successEmailDisplay');
+    const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+
     const disabledModal = document.getElementById('disabledModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
+
     const wrongEmailModal = document.getElementById('wrongEmailModal');
     const closeWrongEmailBtn = document.getElementById('closeWrongEmailBtn');
 
     let wrongEmailTargetInput = null;
     let wrongEmailTargetGroupId = null;
+
+    closeSuccessBtn.addEventListener('click', function() {
+      successModal.classList.remove('show');
+    });
+    successModal.addEventListener('click', function(e) {
+      if (e.target === successModal) successModal.classList.remove('show');
+    });
 
     closeModalBtn.addEventListener('click', function() {
       disabledModal.classList.remove('show');
@@ -912,6 +964,7 @@
       }
 
       const isDisabledAccount = payload.moTa === 'Tài khoản bị vô hiệu hóa';
+      const submittedEmail = payload.emailCaNhan;
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Đang gửi yêu cầu...';
@@ -928,12 +981,13 @@
         submitBtn.textContent = 'Gửi yêu cầu hỗ trợ';
 
         if (res.success) {
-          statusMsg.className = 'alert success';
-          statusMsg.textContent = res.message;
           form.reset();
           updateBranch();
           if (isDisabledAccount) {
             disabledModal.classList.add('show');
+          } else {
+            successEmailDisplay.textContent = submittedEmail;
+            successModal.classList.add('show');
           }
         } else {
           statusMsg.className = 'alert error';

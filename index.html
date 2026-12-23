@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hỗ trợ tài khoản - Trung tâm CNTT Đại học Phenikaa</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 14px 44px;
+      color: #0f172a;
+      background-color: #1d3260;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 32, 68, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: linear-gradient(135deg, rgba(29, 50, 96, 0.96), rgba(40, 72, 134, 0.94));
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 24px 24px 20px;
+      border-bottom: 4px solid #f26522;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .header-card h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+    .header-card .org {
+      font-size: 13.5px;
+      color: #fde68a;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .form-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 0 0 14px 14px;
+      padding: 24px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .notice-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #1d3260;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+    .notice-box p { margin: 0 0 8px; }
+    .notice-box ul { margin: 4px 0 10px; padding-left: 20px; }
+    .notice-box li { margin-bottom: 4px; }
+    .notice-highlight {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      color: #9a3412;
+      font-size: 13.5px;
+    }
+    .notice-contact {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1d3260;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 22px 0 14px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border-left: 5px solid #f26522;
+      border-radius: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      padding: 8px 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .form-group.has-error {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea,
+    .form-group.has-error .email-suffix-wrap {
+      border-color: #dc2626;
+    }
+    .error-inline {
+      display: none;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dc2626;
+    }
+    .form-group.has-error .error-inline { display: block; }
+
+    label.field-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .field-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .req { color: #dc2626; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    select { cursor: pointer; }
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #1d3260;
+      box-shadow: 0 0 0 3px rgba(29, 50, 96, 0.14);
+    }
+
+    .email-suffix-wrap {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .email-suffix-wrap:focus-within {
+      border-color: #1d3260;
+      box-shadow: 0 0 0 3px rgba(29, 50, 96, 0.14);
+    }
+    .email-suffix-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 11px 12px;
+    }
+    .email-suffix {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      background: #f1f5f9;
+      border-left: 1.5px solid #cbd5e1;
+      color: #1d3260;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      user-select: none;
+    }
+    @media (max-width: 480px) {
+      .email-suffix {
+        font-size: 12px;
+        padding: 0 8px;
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .form-card { padding: 18px 16px; }
+    }
+
+    .opt-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 14.5px;
+      color: #334155;
+      transition: all 0.18s;
+      user-select: none;
+    }
+    .opt-item:hover { border-color: #94a3b8; }
+    .opt-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .opt-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.18s;
+    }
+    .opt-item.selected {
+      border: 2px solid #1d3260;
+      background: #eff6ff;
+      color: #1d3260;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(29, 50, 96, 0.14);
+    }
+    .opt-item.selected .opt-indicator { border-color: #1d3260; }
+    .opt-item.selected .opt-indicator::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: #1d3260;
+    }
+
+    .other-box {
+      margin-top: 8px;
+      display: none;
+    }
+    .other-box.show { display: block; }
+
+    .branch-section { display: none; }
+    .branch-section.active { display: block; }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d3260, #2c5282);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover { opacity: 0.93; }
+    button[type="submit"]:active { transform: scale(0.99); }
+    button[type="submit"]:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .alert {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      text-align: center;
+      font-weight: 500;
+    }
+    .alert.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid #dc2626;
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-header {
+      padding: 18px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #b91c1c;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .modal-body {
+      padding: 6px 20px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .modal-address {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #991b1b;
+      font-weight: 600;
+    }
+    .modal-footer {
+      padding: 12px 20px 18px;
+      text-align: right;
+    }
+    .modal-btn {
+      padding: 10px 26px;
+      border: none;
+      border-radius: 8px;
+      background: #1d3260;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-btn:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="org">TRUNG TÂM CÔNG NGHỆ THÔNG TIN – ĐẠI HỌC PHENIKAA</div>
+      <h1>Hỗ trợ cấp lại mật khẩu & Tài khoản trường cấp</h1>
+    </div>
+
+    <div class="form-card">
+      <div class="notice-box">
+        <p>Trung tâm Công nghệ thông tin hỗ trợ Cán bộ nhân viên, Giảng viên và Sinh viên về vấn đề tài khoản trường cấp bao gồm:</p>
+        <ul>
+          <li>Cấp lại mật khẩu tài khoản trường cấp (<strong>...@phenikaa-uni.edu.vn</strong>; <strong>...@st.phenikaa-uni.edu.vn</strong>).</li>
+          <li>Thay đổi Email cá nhân, thay đổi số điện thoại nhận thông tin reset mật khẩu.</li>
+        </ul>
+        <p>Đề nghị cung cấp đầy đủ, chính xác thông tin. Đây là cơ sở để Trung tâm xác minh, hỗ trợ xử lý trong thời gian sớm nhất.</p>
+
+        <div class="notice-highlight">
+          <strong>Lịch kiểm tra & xử lý:</strong> 08h00, 11h30, 16h30 hằng ngày.<br>
+          • Yêu cầu sau 16h30 được xử lý vào ngày kế tiếp (sau 16h30 Thứ 6 xử lý vào Thứ 2 tuần kế tiếp).<br>
+          • <strong>Thời gian xử lý:</strong> tối đa 08 tiếng giờ hành chính.<br>
+          • Kết quả hỗ trợ và mật khẩu sẽ được gửi vào <strong>Email cá nhân</strong> của người dùng.
+        </div>
+
+        <div class="notice-contact">
+          <strong>Hỗ trợ trực tiếp:</strong> Trung tâm Công nghệ thông tin – Tầng 3 nhà A10.<br>
+          <strong>Điện thoại:</strong> 024.6291.8118 – máy lẻ 119. <em>Thân gửi./</em>
+        </div>
+      </div>
+
+      <form id="supportForm" novalidate>
+        <div class="section-title">I. Chọn đối tượng hỗ trợ</div>
+        <div class="form-group" id="grp_doiTuong">
+          <label class="field-label">Bạn là: <span class="req">*</span></label>
+          <div class="grid-2">
+            <label class="opt-item">
+              <input type="radio" name="doiTuong" value="Sinh viên">
+              <span class="opt-indicator"></span>
+              <span>Sinh viên</span>
+            </label>
+            <label class="opt-item">
+              <input type="radio" name="doiTuong" value="Cán bộ nhân viên / Giảng viên">
+              <span class="opt-indicator"></span>
+              <span>Cán bộ nhân viên / Giảng viên</span>
+            </label>
+          </div>
+          <div class="error-inline"></div>
+        </div>
+
+        <!-- NHÁNH 1: SINH VIÊN -->
+        <div id="branch_student" class="branch-section">
+          <div class="section-title">II. Thông tin Sinh viên</div>
+
+          <div class="grid-2">
+            <div class="form-group" id="grp_sv_maSV">
+              <label class="field-label" for="sv_maSV">Mã sinh viên <span class="req">*</span></label>
+              <input type="text" id="sv_maSV" placeholder="VD: 22010123">
+              <div class="error-inline"></div>
+            </div>
+            <div class="form-group" id="grp_sv_hoTen">
+              <label class="field-label" for="sv_hoTen">Họ tên sinh viên <span class="req">*</span></label>
+              <input type="text" id="sv_hoTen" placeholder="Nguyễn Văn A">
+              <div class="error-inline"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group" id="grp_sv_lop">
+              <label class="field-label" for="sv_lop">Lớp <span class="req">*</span></label>
+              <input type="text" id="sv_lop" placeholder="VD: K16-CNTT1">
+              <div class="error-inline"></div>
+            </div>
+            <div class="form-group" id="grp_sv_khoa">
+              <label class="field-label" for="sv_khoa">Khóa <span class="req">*</span></label>
+              <select id="sv_khoa">
+                <option value="">-- Chọn khóa --</option>
+                <option value="K8">K8</option>
+                <option value="K9">K9</option>
+                <option value="K10">K10</option>
+                <option value="K11">K11</option>
+                <option value="K12">K12</option>
+                <option value="K13">K13</option>
+                <option value="K14">K14</option>
+                <option value="K15">K15</option>
+                <option value="K16">K16</option>
+                <option value="K17">K17</option>
+                <option value="K18">K18</option>
+                <option value="K19">K19</option>
+                <option value="K20">K20</option>
+              </select>
+              <div class="error-inline"></div>
+            </div>
+          </div>
+
+          <div class="form-group" id="grp_sv_emailTruong">
+            <label class="field-label" for="sv_emailTruong">Email trường cấp <span class="req">*</span></label>
+            <span class="field-sub">Tự động điền theo Mã sinh viên (chỉ cần nhập phần trước @)</span>
+            <div class="email-suffix-wrap">
+              <input type="text" id="sv_emailTruong" placeholder="22010123">
+              <span class="email-suffix">@st.phenikaa-uni.edu.vn</span>
+            </div>
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_sv_emailCaNhan">
+            <label class="field-label" for="sv_emailCaNhan">Email cá nhân <span class="req">*</span></label>
+            <span class="field-sub">Email đã cung cấp cho nhà trường (Mật khẩu cấp lại sẽ gửi vào Email cá nhân của bạn)</span>
+            <input type="email" id="sv_emailCaNhan" placeholder="VD: ten@gmail.com, ten@icloud.com, ...">
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_sv_sdt">
+            <label class="field-label" for="sv_sdt">Số điện thoại <span class="req">*</span></label>
+            <span class="field-sub">SĐT đã cung cấp cho nhà trường</span>
+            <input type="tel" id="sv_sdt" inputmode="numeric" placeholder="09xxxxxxxx">
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_sv_moTa">
+            <label class="field-label">Tình trạng / Sự cố em gặp phải <span class="req">*</span></label>
+            <div class="stack">
+              <label class="opt-item">
+                <input type="radio" name="sv_suCo" value="Xin cấp lại mật khẩu tài khoản">
+                <span class="opt-indicator"></span>
+                <span>Xin cấp lại mật khẩu tài khoản</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="sv_suCo" value="Tài khoản bị vô hiệu hóa">
+                <span class="opt-indicator"></span>
+                <span>Tài khoản bị vô hiệu hóa</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="sv_suCo" value="__OTHER__" data-other="sv_suCoOther">
+                <span class="opt-indicator"></span>
+                <span>Sự cố khác</span>
+              </label>
+            </div>
+            <div class="other-box" id="sv_suCoOtherWrap">
+              <textarea id="sv_suCoOther" placeholder="Mô tả chi tiết sự cố em đang gặp phải (VD: đổi email cá nhân, đổi SĐT nhận mã...)"></textarea>
+            </div>
+            <div class="error-inline"></div>
+          </div>
+        </div>
+
+        <!-- NHÁNH 2: CÁN BỘ NHÂN VIÊN / GIẢNG VIÊN -->
+        <div id="branch_staff" class="branch-section">
+          <div class="section-title">II. Thông tin Cán bộ nhân viên / Giảng viên</div>
+
+          <div class="grid-2">
+            <div class="form-group" id="grp_cb_hoTen">
+              <label class="field-label" for="cb_hoTen">Họ tên thầy/cô <span class="req">*</span></label>
+              <input type="text" id="cb_hoTen" placeholder="Nguyễn Văn A">
+              <div class="error-inline"></div>
+            </div>
+            <div class="form-group" id="grp_cb_maNS">
+              <label class="field-label" for="cb_maNS">Mã nhân sự <span class="req">*</span></label>
+              <input type="text" id="cb_maNS" placeholder="VD: PU00123">
+              <div class="error-inline"></div>
+            </div>
+          </div>
+
+          <div class="form-group" id="grp_cb_donVi">
+            <label class="field-label" for="cb_donVi">Đơn vị công tác <span class="req">*</span></label>
+            <input type="text" id="cb_donVi" placeholder="Khoa / Phòng / Trung tâm">
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_cb_emailTruong">
+            <label class="field-label" for="cb_emailTruong">Email trường cấp <span class="req">*</span></label>
+            <span class="field-sub">Chỉ cần nhập phần tên tài khoản trước @</span>
+            <div class="email-suffix-wrap">
+              <input type="text" id="cb_emailTruong" placeholder="an.nguyenvan">
+              <span class="email-suffix">@phenikaa-uni.edu.vn</span>
+            </div>
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_cb_emailCaNhan">
+            <label class="field-label" for="cb_emailCaNhan">Email cá nhân <span class="req">*</span></label>
+            <span class="field-sub">Email đã cung cấp cho nhà trường (Mật khẩu cấp lại sẽ gửi vào Email cá nhân của bạn)</span>
+            <input type="email" id="cb_emailCaNhan" placeholder="VD: ten@gmail.com, ten@icloud.com, ...">
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_cb_sdt">
+            <label class="field-label" for="cb_sdt">Số điện thoại <span class="req">*</span></label>
+            <span class="field-sub">SĐT đã cung cấp cho nhà trường</span>
+            <input type="tel" id="cb_sdt" inputmode="numeric" placeholder="09xxxxxxxx">
+            <div class="error-inline"></div>
+          </div>
+
+          <div class="form-group" id="grp_cb_moTa">
+            <label class="field-label">Sự cố thầy/cô đang gặp phải <span class="req">*</span></label>
+            <div class="stack">
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="Xin cấp lại mật khẩu tài khoản">
+                <span class="opt-indicator"></span>
+                <span>Xin cấp lại mật khẩu tài khoản</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="Tài khoản bị vô hiệu hóa">
+                <span class="opt-indicator"></span>
+                <span>Tài khoản bị vô hiệu hóa</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="Không vào được Eduone">
+                <span class="opt-indicator"></span>
+                <span>Không vào được Eduone</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="Không vào được nghiên cứu khoa học">
+                <span class="opt-indicator"></span>
+                <span>Không vào được nghiên cứu khoa học</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="Không vào được Quản lý chương trình Đào tạo">
+                <span class="opt-indicator"></span>
+                <span>Không vào được Quản lý chương trình Đào tạo</span>
+              </label>
+              <label class="opt-item">
+                <input type="radio" name="cb_suCo" value="__OTHER__" data-other="cb_suCoOther">
+                <span class="opt-indicator"></span>
+                <span>Sự cố khác</span>
+              </label>
+            </div>
+            <div class="other-box" id="cb_suCoOtherWrap">
+              <textarea id="cb_suCoOther" placeholder="Mô tả chi tiết sự cố thầy/cô đang gặp phải..."></textarea>
+            </div>
+            <div class="error-inline"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Gửi yêu cầu hỗ trợ</button>
+        <div id="statusMsg" class="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Popup 1: Thông báo khi chọn Tài khoản bị vô hiệu hóa -->
+  <div id="disabledModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header" id="modalTitle">
+        <span>⚠ Thông báo tiếp nhận & cảnh báo</span>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0 0 12px; font-weight: 700; color: #166534;">
+          ✔ Trung tâm Công nghệ thông tin đã nhận yêu cầu.
+        </p>
+        <div class="modal-address" style="margin-top: 0; line-height: 1.6;">
+          Tài khoản của bạn bị khoá do vi phạm chính sách của Google, vi phạm chính sách an toàn bảo mật thông tin, đề nghị bạn đến Trung tâm công nghệ thông tin trong thời gian sớm nhất để xử lý.<br><br>
+          <strong>Địa chỉ:</strong> Tầng 3 tòa nhà A10 Đại học Phenikaa trong giờ hành chính 08h-17h.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="closeModalBtn">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 2: Cảnh báo nhập sai Email cá nhân -->
+  <div id="wrongEmailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wrongEmailTitle">
+    <div class="modal-box">
+      <div class="modal-header" id="wrongEmailTitle">
+        <span>⚠ Email cá nhân không hợp lệ</span>
+      </div>
+      <div class="modal-body">
+        Bạn điền Email cá nhân bị sai, chúng tôi không đủ cơ sở để hỗ trợ bạn, đề nghị bạn điền Email cá nhân chính xác.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="closeWrongEmailBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DÁN ĐƯỜNG DẪN WEB APP APPS SCRIPT CỦA BẠN VÀO GIỮA HAI DẤU NHÁY ĐƠN BÊN DƯỚI:
+    const APPS_SCRIPT_URL = 'DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY';
+
+    const DRIVE_BG_ID = '1sewc8MxA37tjPCHGbcGCKCDtZLyAe7Tb';
+    document.body.style.backgroundImage = "url('https://lh3.googleusercontent.com/d/" + DRIVE_BG_ID + "')";
+
+    const ST_DOMAIN = '@st.phenikaa-uni.edu.vn';
+    const STAFF_DOMAIN = '@phenikaa-uni.edu.vn';
+
+    const form = document.getElementById('supportForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const branchStudent = document.getElementById('branch_student');
+    const branchStaff = document.getElementById('branch_staff');
+    const svMaSVEl = document.getElementById('sv_maSV');
+    const svEmailEl = document.getElementById('sv_emailTruong');
+    const cbEmailEl = document.getElementById('cb_emailTruong');
+    const disabledModal = document.getElementById('disabledModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const wrongEmailModal = document.getElementById('wrongEmailModal');
+    const closeWrongEmailBtn = document.getElementById('closeWrongEmailBtn');
+
+    let wrongEmailTargetInput = null;
+    let wrongEmailTargetGroupId = null;
+
+    closeModalBtn.addEventListener('click', function() {
+      disabledModal.classList.remove('show');
+    });
+    disabledModal.addEventListener('click', function(e) {
+      if (e.target === disabledModal) disabledModal.classList.remove('show');
+    });
+
+    function showWrongEmailPopup(groupId, inputEl) {
+      wrongEmailTargetGroupId = groupId;
+      wrongEmailTargetInput = inputEl;
+      wrongEmailModal.classList.add('show');
+    }
+
+    function handleWrongEmailOk() {
+      wrongEmailModal.classList.remove('show');
+      if (wrongEmailTargetInput) {
+        wrongEmailTargetInput.value = '';
+        focusFieldError(
+          wrongEmailTargetGroupId,
+          wrongEmailTargetInput,
+          'Vui lòng nhập Email cá nhân (VD: @gmail.com, @icloud.com...), không dùng email trường cấp.'
+        );
+      }
+    }
+
+    closeWrongEmailBtn.addEventListener('click', handleWrongEmailOk);
+
+    svMaSVEl.addEventListener('input', function() {
+      svEmailEl.value = svMaSVEl.value.trim().replace(/\s+/g, '');
+      clearGroupError(svEmailEl);
+    });
+
+    function cleanEmailPrefix(inputEl) {
+      const val = inputEl.value;
+      if (val.indexOf('@') !== -1) {
+        inputEl.value = val.split('@')[0].trim();
+      }
+    }
+    svEmailEl.addEventListener('input', function() { cleanEmailPrefix(svEmailEl); });
+    cbEmailEl.addEventListener('input', function() { cleanEmailPrefix(cbEmailEl); });
+
+    function clearGroupError(el) {
+      const grp = el.closest('.form-group');
+      if (grp) {
+        grp.classList.remove('has-error');
+        const errEl = grp.querySelector('.error-inline');
+        if (errEl) errEl.textContent = '';
+      }
+    }
+
+    function clearAllErrors() {
+      document.querySelectorAll('.form-group.has-error').forEach(function(grp) {
+        grp.classList.remove('has-error');
+        const errEl = grp.querySelector('.error-inline');
+        if (errEl) errEl.textContent = '';
+      });
+    }
+
+    function focusFieldError(groupId, focusEl, message) {
+      clearAllErrors();
+      const grp = document.getElementById(groupId);
+      if (grp) {
+        grp.classList.add('has-error');
+        const errEl = grp.querySelector('.error-inline');
+        if (errEl) errEl.textContent = '⚠ ' + message;
+        grp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (focusEl) {
+        setTimeout(function() {
+          focusEl.focus({ preventScroll: true });
+        }, 350);
+      }
+      statusMsg.className = 'alert error';
+      statusMsg.textContent = message;
+    }
+
+    function syncOptionUI() {
+      document.querySelectorAll('.opt-item input').forEach(function(input) {
+        const lbl = input.closest('.opt-item');
+        lbl.classList.toggle('selected', input.checked);
+
+        if (input.dataset.other) {
+          const wrap = document.getElementById(input.dataset.other + 'Wrap');
+          const txt = document.getElementById(input.dataset.other);
+          if (wrap) {
+            wrap.classList.toggle('show', input.checked);
+            if (!input.checked && txt) txt.value = '';
+          }
+        }
+      });
+    }
+
+    function updateBranch() {
+      syncOptionUI();
+      const checked = document.querySelector('input[name="doiTuong"]:checked');
+      if (!checked) {
+        branchStudent.classList.remove('active');
+        branchStaff.classList.remove('active');
+        return;
+      }
+
+      clearAllErrors();
+      statusMsg.className = 'alert';
+      statusMsg.textContent = '';
+
+      if (checked.value === 'Sinh viên') {
+        branchStudent.classList.add('active');
+        branchStaff.classList.remove('active');
+      } else {
+        branchStaff.classList.add('active');
+        branchStudent.classList.remove('active');
+      }
+    }
+
+    document.querySelectorAll('input[name="doiTuong"]').forEach(function(input) {
+      input.addEventListener('change', updateBranch);
+    });
+
+    document.querySelectorAll('input[name="sv_suCo"], input[name="cb_suCo"]').forEach(function(input) {
+      input.addEventListener('change', function() {
+        syncOptionUI();
+        clearGroupError(input);
+      });
+    });
+
+    document.querySelectorAll('input, select, textarea').forEach(function(el) {
+      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evt, function() {
+        clearGroupError(el);
+      });
+    });
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function isSchoolEmail(val) {
+      return /@(st\.|phenikaa-uni\.)/i.test(val.trim());
+    }
+
+    function isValidEmailPrefix(val) {
+      return /^[a-zA-Z0-9._-]+$/.test(val);
+    }
+
+    function isValidPhone(val) {
+      const digits = val.replace(/[\s.-]/g, '');
+      return /^(0|\+84)\d{9,10}$/.test(digits);
+    }
+
+    function getIssueValue(radioName, otherTextareaId) {
+      const checked = document.querySelector('input[name="' + radioName + '"]:checked');
+      if (!checked) return null;
+      if (checked.value === '__OTHER__') {
+        const otherText = document.getElementById(otherTextareaId).value.trim();
+        return otherText ? 'Sự cố khác: ' + otherText : '__MISSING_OTHER__';
+      }
+      return checked.value;
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      clearAllErrors();
+      statusMsg.className = 'alert';
+      statusMsg.textContent = '';
+
+      const doiTuongEl = document.querySelector('input[name="doiTuong"]:checked');
+      if (!doiTuongEl) {
+        return focusFieldError('grp_doiTuong', null, 'Vui lòng chọn bạn là Sinh viên hay Cán bộ nhân viên / Giảng viên.');
+      }
+
+      const doiTuong = doiTuongEl.value;
+      let payload = { doiTuong: doiTuong };
+
+      if (doiTuong === 'Sinh viên') {
+        const maSV = document.getElementById('sv_maSV');
+        const hoTen = document.getElementById('sv_hoTen');
+        const lop = document.getElementById('sv_lop');
+        const khoa = document.getElementById('sv_khoa');
+        const emailPrefix = svEmailEl.value.trim();
+        const emailCaNhan = document.getElementById('sv_emailCaNhan');
+        const sdt = document.getElementById('sv_sdt');
+        const suCoVal = getIssueValue('sv_suCo', 'sv_suCoOther');
+
+        if (!maSV.value.trim()) return focusFieldError('grp_sv_maSV', maSV, 'Vui lòng nhập Mã sinh viên.');
+        if (!hoTen.value.trim()) return focusFieldError('grp_sv_hoTen', hoTen, 'Vui lòng nhập Họ tên sinh viên.');
+        if (!lop.value.trim()) return focusFieldError('grp_sv_lop', lop, 'Vui lòng nhập Lớp.');
+        if (!khoa.value) return focusFieldError('grp_sv_khoa', khoa, 'Vui lòng chọn Khóa.');
+        if (!isValidEmailPrefix(emailPrefix)) return focusFieldError('grp_sv_emailTruong', svEmailEl, 'Vui lòng nhập phần tên Email trường cấp hợp lệ (không chứa khoảng trắng).');
+        if (!isValidEmail(emailCaNhan.value.trim())) return focusFieldError('grp_sv_emailCaNhan', emailCaNhan, 'Vui lòng nhập đúng định dạng Email cá nhân.');
+        if (isSchoolEmail(emailCaNhan.value.trim())) return showWrongEmailPopup('grp_sv_emailCaNhan', emailCaNhan);
+        if (!isValidPhone(sdt.value.trim())) return focusFieldError('grp_sv_sdt', sdt, 'Vui lòng nhập Số điện thoại hợp lệ (10–11 chữ số).');
+        if (!suCoVal) return focusFieldError('grp_sv_moTa', null, 'Vui lòng chọn tình trạng / sự cố em gặp phải.');
+        if (suCoVal === '__MISSING_OTHER__') return focusFieldError('grp_sv_moTa', document.getElementById('sv_suCoOther'), 'Vui lòng mô tả chi tiết Sự cố khác.');
+
+        payload.maSV = maSV.value.trim();
+        payload.hoTen = hoTen.value.trim();
+        payload.lop = lop.value.trim();
+        payload.khoa = khoa.value;
+        payload.emailTruong = emailPrefix + ST_DOMAIN;
+        payload.emailCaNhan = emailCaNhan.value.trim();
+        payload.soDienThoai = sdt.value.trim();
+        payload.moTa = suCoVal;
+      } else {
+        const hoTen = document.getElementById('cb_hoTen');
+        const maNS = document.getElementById('cb_maNS');
+        const donVi = document.getElementById('cb_donVi');
+        const emailPrefix = cbEmailEl.value.trim();
+        const emailCaNhan = document.getElementById('cb_emailCaNhan');
+        const sdt = document.getElementById('cb_sdt');
+        const suCoVal = getIssueValue('cb_suCo', 'cb_suCoOther');
+
+        if (!hoTen.value.trim()) return focusFieldError('grp_cb_hoTen', hoTen, 'Vui lòng nhập Họ tên thầy/cô.');
+        if (!maNS.value.trim()) return focusFieldError('grp_cb_maNS', maNS, 'Vui lòng nhập Mã nhân sự.');
+        if (!donVi.value.trim()) return focusFieldError('grp_cb_donVi', donVi, 'Vui lòng nhập Đơn vị công tác.');
+        if (!isValidEmailPrefix(emailPrefix)) return focusFieldError('grp_cb_emailTruong', cbEmailEl, 'Vui lòng nhập phần tên Email trường cấp hợp lệ (không chứa khoảng trắng).');
+        if (!isValidEmail(emailCaNhan.value.trim())) return focusFieldError('grp_cb_emailCaNhan', emailCaNhan, 'Vui lòng nhập đúng định dạng Email cá nhân.');
+        if (isSchoolEmail(emailCaNhan.value.trim())) return showWrongEmailPopup('grp_cb_emailCaNhan', emailCaNhan);
+        if (!isValidPhone(sdt.value.trim())) return focusFieldError('grp_cb_sdt', sdt, 'Vui lòng nhập Số điện thoại hợp lệ (10–11 chữ số).');
+        if (!suCoVal) return focusFieldError('grp_cb_moTa', null, 'Vui lòng chọn sự cố thầy/cô đang gặp phải.');
+        if (suCoVal === '__MISSING_OTHER__') return focusFieldError('grp_cb_moTa', document.getElementById('cb_suCoOther'), 'Vui lòng mô tả chi tiết Sự cố khác.');
+
+        payload.hoTen = hoTen.value.trim();
+        payload.maNS = maNS.value.trim();
+        payload.donVi = donVi.value.trim();
+        payload.emailTruong = emailPrefix + STAFF_DOMAIN;
+        payload.emailCaNhan = emailCaNhan.value.trim();
+        payload.soDienThoai = sdt.value.trim();
+        payload.moTa = suCoVal;
+      }
+
+      const isDisabledAccount = payload.moTa === 'Tài khoản bị vô hiệu hóa';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang gửi yêu cầu...';
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const res = await response.json();
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Gửi yêu cầu hỗ trợ';
+
+        if (res.success) {
+          statusMsg.className = 'alert success';
+          statusMsg.textContent = res.message;
+          form.reset();
+          updateBranch();
+          if (isDisabledAccount) {
+            disabledModal.classList.add('show');
+          }
+        } else {
+          statusMsg.className = 'alert error';
+          statusMsg.textContent = res.message;
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Gửi yêu cầu hỗ trợ';
+        statusMsg.className = 'alert error';
+        statusMsg.textContent = 'Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử lại.';
+      }
+    });
+  </script>
+</body>
+</html>
